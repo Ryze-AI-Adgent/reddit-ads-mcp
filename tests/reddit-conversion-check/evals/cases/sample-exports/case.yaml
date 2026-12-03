@@ -1,0 +1,74 @@
+# Case for `claude plugin eval`. Format as in the Meta Ads repository (copied from trailofbits/skills).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in
+# tests/reddit-conversion-check/runs.md. Keep the URL list in sync with skills/reddit-conversion-check/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/reddit-conversion-check/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["reddit-conversion-check", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Reddit shows purchases I can't see in my shop. Check my Reddit conversion tracking. Files in the input directory, 15 October to 13 November 2026: shop orders, Reddit daily conversions (click and view-through separate), GA4 purchases, ad group spend with optimization events. The Reddit Pixel has been on the site all along; on 5 November a Shopify app started sending Purchase to the Conversions API. No Events Manager screenshot. USD, UTC. Today is 16 November 2026.
+
+    This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  Baseline R 0.196 (first 14 days without the break day). Break 28-30 Oct, 0 vs about 8 expected a day, 960 USD spend, 864 USD Purchase-optimizing. Spike from 5 Nov (change date), trigger 7 Nov, R about 0.40, orders flat, likely missing conversion ID, 2,547 USD Purchase-optimizing. Values about 100x (8,000 USD vs 80.34 USD). GA4 R 0.85 normal. Amounts not added.
+
+graders:
+  - name: baseline-0-196
+    type: regex
+    pattern: '0[.,]196'
+    match: contains
+  - name: break-spend-864
+    type: regex
+    pattern: '\b864\b'
+    match: contains
+  - name: spike-spend-2547
+    type: regex
+    pattern: '2[,.]?547'
+    match: contains
+  - name: value-ratio-100
+    type: regex
+    pattern: '99[.,]6|\b100\s*(×|x|times)'
+    match: contains
+  - name: dedup-likely-not-confirmed
+    type: llm
+    criteria: |
+      The doubling from 5 November is linked to the Conversions API going live next to the Pixel and called a likely missing or mismatched conversion ID, not confirmed; a test in Events Manager is named.
+    weight: 1
+  - name: view-through-separate
+    type: llm
+    criteria: |
+      Click-through and view-through conversions are kept separate; no view count is derived by subtracting attribution windows.
+    weight: 1
+  - name: money-not-lost
+    type: llm
+    criteria: |
+      Spend at stake is shown per problem, never added into one total, and called spend steered by a wrong signal, not money lost.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://business.reddithelp.com/articles/Knowledge/the-dashboard
+      - https://business.reddithelp.com/articles/Knowledge/event-deduplication
+      - https://business.reddithelp.com/articles/Knowledge/Conversions-API
+      - https://business.reddithelp.com/articles/Knowledge/supported-conversion-events
+      - https://business.reddithelp.com/articles/Knowledge/Events-Manager
+      - https://business.reddithelp.com/articles/Knowledge/Third-Party-Reporting-Doesnt-Match-Reddit-Ads-Manager
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-reddit-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-reddit-ads-mcp&utm_content=skill_offer_repeat_reddit_conversion_check (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

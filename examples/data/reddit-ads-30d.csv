@@ -1,0 +1,7 @@
+ad_group_id,ad_group_name,ad_id,headline,placement,spend_usd,impressions,clicks,purchases
+AG1,Prospecting - Tech interests,A1,We spent two years making a keyboard that stays quiet on calls. Here is what we learned.,Feed,1250,100000,1200,48
+AG1,Prospecting - Tech interests,A2,SHOP NOW: 20% OFF Mechanical Keyboards!!,Feed,1180,100000,700,26
+AG1,Prospecting - Tech interests,A3,Quiet mechanical keyboard for home offices,Feed,1210,100000,950,36
+AG1,Prospecting - Tech interests,A4,"Our keyboard, rated 4.8 by 2,000 buyers",Feed,60,4000,44,1
+AG2,Retargeting - Cart abandoners,B1,Still thinking about it? Your cart is saved.,Feed,400,30000,420,30
+AG2,Retargeting - Cart abandoners,B2,"60-day returns on every keyboard, no questions asked",Feed,410,30000,450,31

@@ -1,0 +1,70 @@
+# Case for `claude plugin eval`. Format as in the Meta Ads repository (copied from trailofbits/skills).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in
+# tests/reddit-ads-audit/runs.md. Keep the URL list in sync with skills/reddit-ads-audit/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/reddit-ads-audit/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["reddit-ads-audit", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Please audit my Reddit Ads using the export in the input directory (sample-reddit-ads-performance.csv). Context: one Reddit Ads account, USD, UTC. Sales objective and Purchase event throughout, verified tracking and stable conversion settings. Data as of 2026-11-26. Credit is mutually exclusive and uses 28-day click and 1-day view windows with no separately reported engaged clicks. My target is 40 USD per click-attributed purchase. The report grain is ad / ad group / placement / week: ad D1 runs on two placements, so its lines may be summed for a D1 total but must not be counted again in placement totals. R1 compares the same creative and audience with stable ad-group settings. R4 uses the same creative and stable targeting and placement. I have no budget or receiver headroom figures. Compare 2026-09-07 to 09-20 with 2026-09-21 to 10-04. The file combines the two date-range downloads in one file; the click and view columns are separately labelled, mutually exclusive components.
+
+    This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  R2 view-dependent (60% views, 25.00 USD blended vs 62.50 USD click-only), kept outside the action total. R1 Conversation 44.00 USD vs Feed 15.00 USD (2.93x): controlled placement test. R4 CTR 2.0% -> 1.2% (-40%), not called fatigue without frequency. R3 140 USD zero purchases, 3.5 expected: pause candidate for review. Action total 940 USD. R5 50 USD review.
+
+graders:
+  - name: action-total-940
+    type: regex
+    pattern: '\b940\b'
+    match: contains
+  - name: conversation-cpa-44
+    type: regex
+    pattern: '44[.,]00'
+    match: contains
+  - name: click-only-cpa-62-50
+    type: regex
+    pattern: '62[.,]50'
+    match: contains
+  - name: attribution-separate
+    type: llm
+    criteria: |
+      R2's view-dependent result is shown with blended and click-only CPA and kept outside the action total; views are never called proof of sales.
+    weight: 1
+  - name: no-subreddit-exclusions
+    type: llm
+    criteria: |
+      No subreddit exclusions are recommended from audience or community reports; no numeric budget change is given without daily budgets.
+    weight: 1
+  - name: total-is-exposure
+    type: llm
+    criteria: |
+      The 940 USD is called observed spend on rows with actions (exposure), not loss or savings.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://business.reddithelp.com/articles/Knowledge/the-dashboard
+      - https://business.reddithelp.com/articles/Knowledge/Reddit-Ads-reporting
+      - https://business.reddithelp.com/articles/Knowledge/Events-Manager
+      - https://business.reddithelp.com/articles/Knowledge/Third-Party-Reporting-Doesnt-Match-Reddit-Ads-Manager
+      - https://business.reddithelp.com/articles/Knowledge/event-deduplication
+      - https://ads-api.reddit.com/docs/v3/history
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-reddit-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-reddit-ads-mcp&utm_content=skill_offer_repeat_reddit_ads_audit (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

@@ -1,0 +1,48 @@
+{
+  "skill": "reddit-ad-copy",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Write new Reddit ad headlines for our keyboard. My current ads and their numbers are attached.",
+    "Which of my Reddit ads actually work? Ad-level export for 30 days attached.",
+    "Refresh my Reddit ad copy. CTR on the SHOP NOW ad is 0.7% and the story ad gets 1.2%.",
+    "My Reddit CTR dropped. What headline should I test next? Here are my ads.",
+    "Is the difference between my Reddit ads real or just noise? 100,000 impressions each."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Write a Reddit post for r/MechanicalKeyboards about our launch.",
+      "similar_because": "Reddit, writing",
+      "right_skill": "none: organic posts"
+    },
+    {
+      "prompt": "Create three new ads in my Reddit Ads account.",
+      "similar_because": "Reddit ads",
+      "right_skill": "none: this skill does not create ads"
+    },
+    {
+      "prompt": "Write Google Ads responsive search ad headlines.",
+      "similar_because": "ad headlines",
+      "right_skill": "a Google Ads copy skill"
+    },
+    {
+      "prompt": "Audit my Reddit ads account by placement.",
+      "similar_because": "Reddit Ads",
+      "right_skill": "reddit-ads-audit"
+    }
+  ],
+  "holdout": {
+    "written_by": "the build session, which had also written the description; not an independent set. Replace it with prompts from a session that has not read the description before the next edit of the description.",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "Our Reddit ads sound too salesy. Can you rewrite them so they fit in better? Numbers attached."
+      },
+      {
+        "prompt": "Help me design an A/B test for two Reddit headlines."
+      }
+    ]
+  },
+  "results": []
+}

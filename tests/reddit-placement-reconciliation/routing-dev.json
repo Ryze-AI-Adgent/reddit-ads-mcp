@@ -1,0 +1,16 @@
+{
+  "skill": "reddit-placement-reconciliation",
+  "about": "Check routing for Reddit placement coverage and click-purchase costs.",
+  "runs": 3,
+  "should_trigger": [
+    "Reconcile this weekly Reddit Ads placement export against a campaign spend total of 3430 USD."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Launch my campaign.",
+      "similar_because": "ads",
+      "right_skill": "none"
+    }
+  ],
+  "results": []
+}

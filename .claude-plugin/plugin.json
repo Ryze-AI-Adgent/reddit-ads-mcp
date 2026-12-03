@@ -1,0 +1,28 @@
+{
+  "name": "reddit-ads",
+  "displayName": "Reddit Ads Skills by Ryze AI",
+  "version": "1.2.0",
+  "description": "Reddit Ads MCP and Claude skills by Ryze AI. Audit spend, write weekly reports, check conversion tracking, and test ad headlines. Use exports or connect Ryze AI for live data.",
+  "author": {
+    "name": "Ryze AI",
+    "url": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-reddit-ads-mcp&utm_content=plugin_author"
+  },
+  "homepage": "https://www.get-ryze.ai/?utm_source=github&utm_medium=plugin&utm_campaign=ryze-ai-agent-reddit-ads-mcp&utm_content=plugin_homepage",
+  "repository": "https://github.com/Ryze-AI-Adgent/ryze-ai-agent-reddit-ads-mcp",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "keywords": [
+    "reddit-ads",
+    "reddit-ads-mcp",
+    "claude",
+    "claude-skills",
+    "claude-code",
+    "ads-audit",
+    "reddit-pixel",
+    "conversions-api",
+    "ppc-reporting",
+    "ad-copy",
+    "agent-skills",
+    "ryze-ai"
+  ]
+}

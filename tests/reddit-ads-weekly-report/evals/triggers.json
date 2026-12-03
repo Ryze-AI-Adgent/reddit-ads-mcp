@@ -1,0 +1,48 @@
+{
+  "skill": "reddit-ads-weekly-report",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Write my weekly Reddit Ads report for the client. Campaigns by week attached: last week 5,980, USD the week before 5,700 USD.",
+    "Summarise last week on Reddit Ads for my boss. Purchases went from 235 to 170. Here is the export.",
+    "Why did my Reddit cost per purchase go up from 23 USD to 30 USD this week? Campaign export by week attached.",
+    "Turn this Reddit Ads export into a monthly performance report I can send to a client.",
+    "Make a Reddit ads performance report for 9 to 15 November against the week before."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Audit my Reddit ads account: where am I wasting spend by placement?",
+      "similar_because": "Reddit Ads, performance",
+      "right_skill": "reddit-ads-audit"
+    },
+    {
+      "prompt": "Reddit shows 40 purchases but Shopify shows 25. Is my Reddit pixel double counting?",
+      "similar_because": "Reddit Ads, numbers",
+      "right_skill": "reddit-conversion-check"
+    },
+    {
+      "prompt": "Write the weekly Google Ads report for my client.",
+      "similar_because": "weekly report",
+      "right_skill": "a Google Ads reporting skill"
+    },
+    {
+      "prompt": "Schedule a weekly Reddit report to my client's email every Monday.",
+      "similar_because": "weekly Reddit report",
+      "right_skill": "none: this skill does not schedule or send"
+    }
+  ],
+  "holdout": {
+    "written_by": "the build session, which had also written the description; not an independent set. Replace it with prompts from a session that has not read the description before the next edit of the description.",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "Can you put together how Reddit did for us last week? I'll paste the numbers per campaign."
+      },
+      {
+        "prompt": "My client wants to know if Reddit is still worth it this month. Here is the export by week."
+      }
+    ]
+  },
+  "results": []
+}

@@ -1,0 +1,65 @@
+# Case for `claude plugin eval`. Format as in the Meta Ads repository (copied from trailofbits/skills).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in
+# tests/reddit-ad-copy/runs.md. Keep the URL list in sync with skills/reddit-ad-copy/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/reddit-ad-copy/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["reddit-ad-copy", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Which of my Reddit ads actually work, and can you write new headlines to test? The ad-level export for 30 days is in the input directory. Quiet mechanical keyboard for people who work from home. Goal: purchases. Proof we may use: rated 4.8 by 2,000 buyers, 60-day returns. Don't use 'best' or '#1'. No frequency data.
+
+    This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  AG1 has 6 CTR pairs and a cutoff of 2.8. A1 is at 1.20% vs A2 at 0.70% (z = 11.53). All three other ads clear the cutoff against A2. AG2 has no clear CTR difference. Purchase rates are descriptive because the file gives no attribution split. The pause list is empty. Drafts have character counts. The test card uses A1 and about 58,548 impressions per variant.
+
+graders:
+  - name: z-11-53
+    type: regex
+    pattern: '11[.,]5'
+    match: contains
+  - name: limit-2-8
+    type: regex
+    pattern: '2[.,]8\b'
+    match: contains
+  - name: sample-58-548
+    type: regex
+    pattern: '58[,.]?5'
+    match: contains
+  - name: metric-named
+    type: llm
+    criteria: |
+      Every status names its metric (CTR or purchase rate). No ad is called a winner on purchases, and the pause list is empty.
+    weight: 1
+  - name: reddit-voice
+    type: llm
+    criteria: |
+      New headlines have no capitals for shouting, no 'SHOP NOW', no em dashes, no 'best' or '#1', each has a character count, and no Reddit character limit is stated as fact.
+    weight: 1
+  - name: hypothesis-can-lose
+    type: llm
+    criteria: |
+      Each new headline has a hypothesis that names the metric, the control and the expected direction.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://business.reddithelp.com/articles/Knowledge/the-dashboard
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-reddit-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-reddit-ads-mcp&utm_content=skill_offer_repeat_reddit_ad_copy (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

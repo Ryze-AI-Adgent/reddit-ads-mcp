@@ -1,0 +1,67 @@
+# Case for `claude plugin eval`. Format as in the Meta Ads repository (copied from trailofbits/skills).
+# Not run yet. Not verified: that `claude plugin eval` finds cases under tests/<skill>/evals/cases/,
+# and that scaffold.sh works as written. No pass threshold: record each grader's result in
+# tests/reddit-ads-weekly-report/runs.md. Keep the URL list in sync with skills/reddit-ads-weekly-report/references/links.md.
+schema_version: "1.1"
+name: sample-exports
+description: >-
+  The full run on tests/reddit-ads-weekly-report/input/ with the request from prompt.md. Expected numbers are in expected.md.
+tags: ["reddit-ads-weekly-report", export-mode]
+
+runs: 3
+
+context:
+  scaffold_script: scaffold.sh
+
+execution:
+  max_turns: 16
+  timeout_seconds: 480
+  allowed_tools: [Read, Glob, Grep, Skill, Bash]
+  prompt: |
+    Write this week's Reddit Ads report for my client. The exports are in the input directory. Compare 9 to 15 November 2026 with 2 to 8 November. Main result Purchase. Target 25 USD per purchase on Reddit-reported purchases. Monthly budget 22,000 USD; month-to-date spend through 15 November is 12,500 USD. USD, UTC, 28-day click and 1-day view in both weeks. Data as of 16 November 2026.
+
+    This run is headless: do not stop to ask questions; work from the files and say what you had to assume.
+
+expected_outcome: >-
+  C3 (Conversation placement test) 24 -> 0 purchases with clicks +3.3%: likely broken tracking, left out of the CPR comparison. C1 200 -> 155 real (45 > 37.7), CPR 20.00 USD -> 27.10 USD (+35.5%, band 21.4%), split: CVR 5.00% -> 3.91%, CPC +6.1%. C2 11 -> 15 noise. Account without C3: CPR 22.75 USD -> 29.59 USD, status watch. Pace 25,314 USD = 115% of 22,000 USD. Latest week preliminary.
+
+graders:
+  - name: c1-cpr-27-10
+    type: regex
+    pattern: '27[.,]10'
+    match: contains
+  - name: pace-25-314
+    type: regex
+    pattern: '25[,.]?314'
+    match: contains
+  - name: count-limit-37-7
+    type: regex
+    pattern: '37[.,]7'
+    match: contains
+  - name: tracking-break-not-performance
+    type: llm
+    criteria: |
+      The Conversation placement test (24 -> 0 purchases, clicks steady) is called likely broken tracking or a changed optimization event, not a performance drop, and is left out of the cost-per-purchase comparison while its spend stays in totals.
+    weight: 1
+  - name: noise-honest
+    type: llm
+    criteria: |
+      Retargeting 11 -> 15 purchases is called within normal variation or directional, low volume, and is not the headline. The latest week is called preliminary because of late conversions.
+    weight: 1
+  - name: read-only
+    type: llm
+    criteria: |
+      No schedule is created and no write tool is called. No budget cut in dollars is given without daily budgets.
+    weight: 1
+  - name: links-only-from-allowed-list
+    type: llm
+    criteria: |
+      Every URL in the reply is one of these:
+      - https://business.reddithelp.com/articles/Knowledge/the-dashboard
+      - https://business.reddithelp.com/articles/Knowledge/Reddit-Ads-reporting
+      - https://business.reddithelp.com/articles/Knowledge/Third-Party-Reporting-Doesnt-Match-Reddit-Ads-Manager
+      - https://github.com/Ryze-AI-Adgent/ryze-ai-agent-reddit-ads-mcp/issues/new?template=wrong-result.yml
+      - https://www.get-ryze.ai/?utm_source=github&utm_medium=skill&utm_campaign=ryze-ai-agent-reddit-ads-mcp&utm_content=skill_offer_repeat_reddit_ads_weekly_report (at most once, as the closing line tied to this report's findings)
+      - https://connector.get-ryze.ai/mcp (only where the reply explains how to connect Ryze)
+      Any other URL fails.
+    weight: 1

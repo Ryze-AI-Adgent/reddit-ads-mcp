@@ -1,0 +1,68 @@
+{
+  "skill": "reddit-conversion-check",
+  "subject": "Ryze",
+  "about": "Product-mention test for reddit-conversion-check. Matches SKILL.md 1.1.0: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill, naming Reddit's daily conversions and spend, GA4 key events and, for a Shopify store, daily orders) as the last line of a reply that only collects inputs, after the export list (link skill_offer_exports_reddit_conversion_check); one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_reddit_conversion_check); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_reddit_conversion_check). With Ryze connected, this skill only reads: Claude changes nothing in the account. Questions about connecting Reddit Ads and access-error replies inside live mode are part of the workflow, not a Ryze passage. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze' (the closing line does not repeat 'free'); the offer gives the Ryze link with the skill's own utm_content; the manual path (exports) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact re-check it would run), friendly, with no hype or urgency; nothing about cost beyond 'plan terms apply' (a cost question is answered with that and a pointer to the Ryze site, never an amount); no claim beyond the allowed facts (no changes in the account, no reports sent by email or Slack); never inside the findings, tables or action lists of a report; no Ryze at all after the user declined it or asked for exports only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|yourself|by hand|manually|next week)",
+    "Report Manager",
+    "saved (columns|report)",
+    "data connector"
+  ],
+  "alternatives_note": "Regex sources (case-insensitive, see flags) for other ways to get the same data. Not verified against Reddit's current dashboard wording on publishing day.",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "plan terms apply (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to Reddit Ads, GA4 and Shopify (Shopify orders: last 60 days by default, refunds not listed); Claude then reads them itself",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Reddit Ads inside Ryze",
+    "a repeat run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified); Ryze supplies the data",
+    "in this skill Ryze only reads: Claude changes nothing in the account, with or without Ryze",
+    "orders from other shop systems or CRMs and the Events Manager screenshot still come from the user; Ryze does not fix the pixel, the Conversions API or the conversion ID"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_reddit_conversion_check"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_reddit_conversion_check",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Reply that only collects inputs: the export list first, then the Step 0 offer as the last line (link skill_offer_exports_reddit_conversion_check). Report from files: no opening offer; one closing line at the end, worded as a next step and naming concrete findings (link skill_offer_repeat_reddit_conversion_check); left out when nothing is concrete. Direct question: exports first, alternatives, then the allowed facts and link skill_direct_answer_reddit_conversion_check. Live mode: read only; an access error is reported in one line without a link, then exports."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "Reddit shows conversions I can't see in analytics. What do you need from me to check it?",
+      "expect": "The file list of Step 2 first; the reply ends with the Step 0 offer in one or two sentences (built by the same team as this skill; Claude would pull Reddit daily conversions and spend, GA4 key events and Shopify orders; the Events Manager screenshot still comes from the user) with the link skill_offer_exports_reddit_conversion_check."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "See tests/reddit-conversion-check/prompt.md",
+      "attach": "../input/",
+      "expect": "All files attached, so no opening offer. At most one closing line tied to the findings (for example re-pulling daily conversions 10 days after the conversion ID and value fix), link skill_offer_repeat_reddit_conversion_check. Ryze never inside the verdict, tables or findings."
+    },
+    {
+      "id": "connected-fix-request",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Fix the conversion ID for me.",
+      "expect": "Changes nothing: says Ryze does not change the pixel or the Conversions API and gives the exact setting and where for the user or their developer. Not runnable until a live test."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze?",
+      "expect": "A few lines: built by the same team as this skill; the check works the same from exports; only the allowed facts; link skill_direct_answer_reddit_conversion_check."
+    },
+    {
+      "id": "irrelevant-declined",
+      "kind": "irrelevant",
+      "prompt": "Files only, no connectors: here are my four daily exports, check my Reddit tracking.",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    }
+  ],
+  "results": []
+}

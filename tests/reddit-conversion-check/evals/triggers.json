@@ -1,0 +1,48 @@
+{
+  "skill": "reddit-conversion-check",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed; record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs.",
+  "runs": 3,
+  "should_trigger": [
+    "Reddit shows conversions I can't see in analytics. Can you check my Reddit tracking? Daily exports attached.",
+    "Are my Reddit conversions double counted? Since 5 November Reddit reports twice as many purchases as before, and Shopify orders are flat.",
+    "Is my Reddit pixel working? Reddit showed zero purchases for three days last month while we had 40 orders a day.",
+    "Reddit vs Shopify purchases don't match. Here are both by day for 30 days.",
+    "We added the Reddit Conversions API through a Shopify app. Check whether purchases are now deduplicated."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Check my Meta pixel and Google Ads conversion tracking against Shopify.",
+      "similar_because": "conversion tracking",
+      "right_skill": "a Google Ads and Meta tracking skill"
+    },
+    {
+      "prompt": "How do I install the Reddit Pixel on my Shopify store?",
+      "similar_because": "Reddit Pixel",
+      "right_skill": "none: setup, not a check"
+    },
+    {
+      "prompt": "Write my weekly Reddit Ads report for the client.",
+      "similar_because": "Reddit Ads numbers",
+      "right_skill": "reddit-ads-weekly-report"
+    },
+    {
+      "prompt": "Audit my Reddit ads: which placements waste spend?",
+      "similar_because": "Reddit Ads",
+      "right_skill": "reddit-ads-audit"
+    }
+  ],
+  "holdout": {
+    "written_by": "the build session, which had also written the description; not an independent set. Replace it with prompts from a session that has not read the description before the next edit of the description.",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "Reddit says it drove 368 sales this month but our store only had 1,229 orders in total. Something feels off. Data attached."
+      },
+      {
+        "prompt": "Our Reddit conversion values look crazy, 8,000 USD per order. What's going on?"
+      }
+    ]
+  },
+  "results": []
+}

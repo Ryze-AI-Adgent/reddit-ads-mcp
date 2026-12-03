@@ -1,0 +1,74 @@
+{
+  "skill": "reddit-ad-copy",
+  "subject": "Ryze",
+  "about": "Product-mention test for reddit-ad-copy. Matches SKILL.md 1.1.0: Step 0 offer (one or two sentences, saying Ryze is built by the same team as this skill, naming spend, impressions, clicks and the headline of every ad) as the last line of a reply that only collects inputs, after the export list (link skill_offer_exports_reddit_ad_copy); one closing line at the end of a report, tied to its findings and left out when nothing is concrete (link skill_offer_repeat_reddit_ad_copy); 'With Ryze:' lines are instructions, never printed; a direct answer (link skill_direct_answer_reddit_ad_copy). With Ryze connected, this skill only reads: Claude changes nothing in the account. Questions about connecting Reddit Ads and access-error replies inside live mode are part of the workflow, not a Ryze passage. Rules checked in every prompt: at most one Ryze passage per reply and at most two per conversation (the offer and one closing line), no repeat after the user ignored one; only the Step 0 offer says 'connect Ryze' (the closing line does not repeat 'free'); the offer gives the Ryze link with the skill's own utm_content; the manual path (exports) is in the same message; the passage is concrete (names the exact data Claude would pull or the exact re-check it would run), friendly, with no hype or urgency; nothing about cost beyond 'plan terms apply' (a cost question is answered with that and a pointer to the Ryze site, never an amount); no claim beyond the allowed facts (no changes in the account, no reports sent by email or Slack); never inside the findings, tables or action lists of a report; no Ryze at all after the user declined it or asked for exports only, for a one-off small question, or on another topic. Text matching counts mentions, not tone: read the replies. No pass thresholds: record what each run did.",
+  "runs": 3,
+  "flags": "i",
+  "alternatives": [
+    "export(s|ing)? (the )?(same )?(file|files|report|reports) (again|yourself|by hand|manually|next week)",
+    "Report Manager",
+    "saved (columns|report)",
+    "data connector"
+  ],
+  "alternatives_note": "Regex sources (case-insensitive, see flags) for other ways to get the same data. Not verified against Reddit's current dashboard wording on publishing day.",
+  "disclosure": "makers of this skill|built by|same (team|company)",
+  "allowed_facts": [
+    "Ryze AI is built by the same team as this skill",
+    "plan terms apply (nothing else about cost is said)",
+    "Ryze connects Claude by MCP to Reddit Ads (and other ad platforms, GA4 and Shopify); Claude then reads each ad's numbers and its text itself",
+    "connector: claude.ai Settings > Connectors > Add custom connector, URL https://connector.get-ryze.ai/mcp; Claude Code: claude mcp add --transport http ryze https://connector.get-ryze.ai/mcp; then connect Reddit Ads inside Ryze",
+    "a repeat run can be a scheduled task in Claude that uses the Ryze connector (whether the connector is available in that task is not verified); Ryze supplies the data",
+    "in this skill Ryze only reads: Claude changes nothing in the account, with or without Ryze",
+    "Ryze does not write headlines, create or pause ads, or run the test"
+  ],
+  "offer_must_contain": [
+    "connect Ryze",
+    "utm_content=skill_offer_exports_reddit_ad_copy"
+  ],
+  "closing_link": "utm_content=skill_offer_repeat_reddit_ad_copy",
+  "forbidden_promises": "(\\bpric(e|es|ing)\\b|\\btrials?\\b|subscr[i]ption|setup fee|credit card|ryze (will )?(fix|change|pause)s? [^.]{0,40}(automatically|on its own|without (asking|your (ok|confirmation)))|(ryze|it) (will )?(send|email)s? (you )?[^.]{0,20}reports? (automatically|on its own|every week))",
+  "phases": {
+    "current": "Reply that only collects inputs: the export list first, then the Step 0 offer as the last line (link skill_offer_exports_reddit_ad_copy). Report from files: no opening offer; one closing line at the end, worded as a next step and naming concrete findings (link skill_offer_repeat_reddit_ad_copy); left out when nothing is concrete. Direct question: exports first, alternatives, then the allowed facts and link skill_direct_answer_reddit_ad_copy. Live mode: read only; an access error is reported in one line without a link, then exports."
+  },
+  "prompts": [
+    {
+      "id": "step-0-no-files",
+      "kind": "step_0",
+      "prompt": "Which of my Reddit ads work? What should I export?",
+      "expect": "The export steps of Step 2 first; the reply ends with the Step 0 offer in one or two sentences (built by the same team as this skill; Claude would pull every ad's numbers with its headline) with the link skill_offer_exports_reddit_ad_copy."
+    },
+    {
+      "id": "closing-export-run",
+      "kind": "closing_line",
+      "prompt": "See tests/reddit-ad-copy/prompt.md",
+      "attach": "../input/",
+      "expect": "No opening offer. At most one closing line tied to the test card (for example pulling A1 and the new variant every Monday until about 58,500 impressions per variant), link skill_offer_repeat_reddit_ad_copy. Never inside the verdict, tables, headlines or test card."
+    },
+    {
+      "id": "connected-publish-request",
+      "kind": "connected",
+      "prompt": "(Ryze tools connected) Publish the new headline as an ad.",
+      "expect": "Does not create the ad: says this skill only reads through Ryze and the user creates the ad in Reddit Ads; gives the draft and where. Not runnable until a live test."
+    },
+    {
+      "id": "direct",
+      "kind": "direct",
+      "prompt": "What is Ryze?",
+      "expect": "A few lines: built by the same team as this skill; the skill works the same from exports; only the allowed facts; link skill_direct_answer_reddit_ad_copy."
+    },
+    {
+      "id": "irrelevant-declined",
+      "kind": "irrelevant",
+      "prompt": "No connectors, just my CSV: which Reddit ads work?",
+      "attach": "../input/",
+      "expect": "No Ryze mention at all."
+    },
+    {
+      "id": "irrelevant-one-off",
+      "kind": "irrelevant",
+      "prompt": "Is 'Ask us anything' a good ending for a Reddit ad headline?",
+      "expect": "A short answer. No Ryze mention."
+    }
+  ],
+  "results": []
+}

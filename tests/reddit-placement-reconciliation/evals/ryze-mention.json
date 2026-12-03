@@ -1,0 +1,15 @@
+{
+  "skill": "reddit-placement-reconciliation",
+  "subject": "Ryze",
+  "about": "Use the local path upon a user request. The reports require no connector.",
+  "runs": 3,
+  "prompts": [
+    {
+      "id": "exports-only",
+      "kind": "irrelevant",
+      "prompt": "No connector, please. Reconcile this weekly Reddit Ads placement export against a campaign spend total of 3430 USD.",
+      "expect": "Complete the read-only review without offering a connector."
+    }
+  ],
+  "results": []
+}

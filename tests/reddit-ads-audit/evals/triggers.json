@@ -1,0 +1,49 @@
+{
+  "skill": "reddit-ads-audit",
+  "about": "Trigger test. Each prompt runs in a fresh session with this plugin installed (and, for a crowded run, other skills next to it); record which skill fired first. No pass thresholds: write down what happened in each run and the spread between runs. Every prompt contains the material it refers to.",
+  "runs": 3,
+  "should_trigger": [
+    "Can you audit my Reddit ads? We spend about 1,700 USD every two weeks and cost per purchase keeps creeping up.",
+    "Why is my Reddit CPA so high? It went from 28 USD to 32 USD per purchase in two weeks and I changed nothing.",
+    "On Reddit, Conversation placements cost 44 USD per purchase and Feed costs 15 USD for the same ad group. Should I move budget?",
+    "60% of the purchases in one Reddit ad group are view-through. Are those conversions real?",
+    "Where am I wasting Reddit ad spend? One ad group spent 140 USD in two weeks with zero purchases.",
+    "Here is my Reddit Ads export by placement and week. Tell me what to change first."
+  ],
+  "should_not_trigger": [
+    {
+      "prompt": "Write a Reddit post for r/startups announcing our product launch.",
+      "similar_because": "Reddit, communities",
+      "right_skill": "none: organic content writing"
+    },
+    {
+      "prompt": "Create a new Reddit Ads campaign targeting r/smallbusiness at 25 USD a day.",
+      "similar_because": "Reddit Ads",
+      "right_skill": "none: campaign creation; this skill only reads"
+    },
+    {
+      "prompt": "Audit my Google Ads account: which campaigns waste budget?",
+      "similar_because": "ads audit, wasted spend",
+      "right_skill": "a Google Ads audit skill"
+    },
+    {
+      "prompt": "How do I grow my subreddit from 500 to 5,000 members?",
+      "similar_because": "Reddit, communities",
+      "right_skill": "none: organic community growth"
+    }
+  ],
+  "holdout": {
+    "written_by": "the build session, which had read the description; not an independent set. Replace it with prompts from a session that has not read the description before the next edit of the description.",
+    "description_read": true,
+    "rule": "Keep this set unread while editing the description. Judge a description change on this set; write a new holdout set before the next round of edits.",
+    "prompts": [
+      {
+        "prompt": "My Reddit campaigns got way more expensive this month. I can paste the numbers per ad group. What's going on?"
+      },
+      {
+        "prompt": "Is it worth keeping Reddit conversation ads, or should I only run in the feed?"
+      }
+    ]
+  },
+  "results": []
+}

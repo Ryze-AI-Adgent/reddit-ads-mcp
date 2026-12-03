@@ -1,0 +1,9 @@
+week_start,week_end,campaign_id,campaign_name,objective,optimization_event,spend_usd,impressions,clicks,purchases,purchase_value_usd
+2026-11-02,2026-11-08,C1,Prospecting - Tech interests,Sales,Purchase,4000,400000,4000,200,16000
+2026-11-02,2026-11-08,C2,Retargeting - Site visitors 30d,Sales,Purchase,300,20000,300,11,1000
+2026-11-02,2026-11-08,C3,Conversation placement test,Sales,Purchase,900,60000,600,24,1900
+2026-11-02,2026-11-08,C4,Brand video - awareness,Brand awareness and reach,,500,250000,500,0,0
+2026-11-09,2026-11-15,C1,Prospecting - Tech interests,Sales,Purchase,4200,400000,3960,155,12400
+2026-11-09,2026-11-15,C2,Retargeting - Site visitors 30d,Sales,Purchase,310,20500,310,15,1350
+2026-11-09,2026-11-15,C3,Conversation placement test,Sales,Purchase,950,62000,620,0,0
+2026-11-09,2026-11-15,C4,Brand video - awareness,Brand awareness and reach,,520,260000,510,0,0

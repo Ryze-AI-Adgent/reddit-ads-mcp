@@ -1,0 +1,51 @@
+{
+  "id": "L09",
+  "title": "Reddit Ads placement check",
+  "prompt": "Compare click-attributed purchase cost.",
+  "left_title": "Skill alone",
+  "right_title": "Skill + Ryze AI",
+  "left_steps": [
+    "Retrieve sample-reddit-ads-performance.csv",
+    "Retrieve reddit-conversions-daily.csv",
+    "Retrieve ga4-purchases-daily.csv"
+  ],
+  "right_steps": [
+    "Connect Reddit Ads in Ryze",
+    "Request available placement reports"
+  ],
+  "left_note": "One account, currency and attribution window.",
+  "right_note": "Illustrative after setup. Same synthetic data shown.",
+  "right_kind": "documented",
+  "result_title": "Campaign C1 purchase cost",
+  "rows": [
+    [
+      "Conversation",
+      "USD 48.50"
+    ],
+    [
+      "Feed",
+      "USD 26.17"
+    ],
+    [
+      "Spend basis",
+      "USD"
+    ]
+  ],
+  "evidence": "README.md; examples/data/sample-reddit-ads-performance.csv; connector/README.md",
+  "icon": "logo-sq.png",
+  "left_action": "files",
+  "files": [
+    "sample-reddit-ads-performance.csv",
+    "reddit-conversions-daily.csv",
+    "ga4-purchases-daily.csv"
+  ],
+  "left_origin": "Placement export",
+  "left_target": "Attach placement CSV",
+  "left_button": "Compare click purchase CPA",
+  "right_actor": "Ryze AI · Reddit Ads",
+  "right_state": "Connected in example",
+  "right_button": "Request placement report",
+  "right_progress": "Reading available placement rows",
+  "right_done": "Conversation and Feed compared",
+  "left_transfer_mode": "exports"
+}
