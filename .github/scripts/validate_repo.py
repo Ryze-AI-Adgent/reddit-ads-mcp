@@ -499,9 +499,14 @@ def check_ryze_link(u, where, rep, ctx):
     elif med not in UTM_MEDIUMS:
         rep.error("utm-medium", where, f"utm_medium '{med}' not in {sorted(UTM_MEDIUMS)}: {u}")
     camp = q.get("utm_campaign")
+    # The campaign name is a stable analytics identifier: this repository was renamed
+    # from ryze-ai-agent-reddit-ads-mcp to reddit-ads-mcp, and its links keep the
+    # documented campaign name. Accept that prefixed form alongside the current
+    # repository name so a rename does not turn every existing link into an error.
+    accepted = {ctx["repo"], "ryze-ai-agent-" + ctx["repo"]}
     if not camp:
         rep.error("utm-missing", where, f"utm_campaign missing: {u}")
-    elif camp != ctx["repo"] and not (rep.template and camp == REPO_PLACEHOLDER):
+    elif camp not in accepted and not (rep.template and camp == REPO_PLACEHOLDER):
         rep.error("utm-campaign", where, f"utm_campaign '{camp}' must be the repository name '{ctx['repo']}' (or pass --repo-name): {u}")
     content = q.get("utm_content")
     if not content:
